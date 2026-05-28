@@ -1,0 +1,17 @@
+# Python requirements for the CSMF documentation site
+
+# this installs Zensical and all dependencies
+zensical
+
+# for the feature which displays authors at the bottom of the page
+mkdocs-git-committers-plugin-2
+
+# for the feature which displays last edit date at the bottom of the page
+mkdocs-git-revision-date-localized-plugin
+
+# for the PDF export feature
+# https://pypi.org/project/mkdocs-with-pdf/
+mkdocs-with-pdf
+
+# for the macros feature which interpolates variables from mkdocs.yml into the pages
+mkdocs-macros-plugin
