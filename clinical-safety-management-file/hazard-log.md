@@ -11,7 +11,6 @@ Hazards can be viewed (and indeed commented on, discussed, and improved) at the 
 Instead of the more usual and somewhat outdated and chaotic 'spreadsheet' model, often used for Hazard Logs, we are using the [Issues]({{ hazard_log_url }}/issues) facility in GitHub to record Hazards.
 
 - _Labels_ are used to annotate Hazard Issues with `severity-` and `likelihood-` scores, from which we can derive a `risk-level-`. See all Labels [here]({{ hazard_log_url }}/labels)
-
 - _Milestones_ are used to designate the Initial Risk Assessment and Residual Risk Assessment. See all Milestones [here]({{ hazard_log_url }}/milestones)
 
 Most importantly, the **discussion and evidence** relating to any given risk is included in the recording of the risk. A complete history of the labelling is kept in the issue. Spreadsheet-based risk and hazard handling is inferior to this model, because spreadsheets are unsuited to discussion, text handling, and long-form discourse.
@@ -28,13 +27,13 @@ Put simply, a spreadsheet is a poor choice of technology for managing text and i
 
 Using the Label search feature, one can search for Hazards at any Risk Level, in order to triage the most risky Hazards for further action.
 
-[risk-level-5-unacceptable]({{ hazard_log_url }}/labels/risk-level-5-unacceptable)  
-[risk-level-4-mandatory-risk-elimination]({{ hazard_log_url }}/labels/risk-level-4-mandatory-risk-elimination)  
-[risk-level-3-undesirable]({{ hazard_log_url }}/labels/risk-level-3-undesirable)  
-[risk-level-2-acceptable]({{ hazard_log_url }}/labels/risk-level-2-acceptable)  
-[risk-level-1-acceptable]({{ hazard_log_url }}/labels/risk-level-1-acceptable)
+- [risk-level-5-unacceptable]({{ hazard_log_url }}/labels/risk-level-5-unacceptable)
+- [risk-level-4-mandatory-risk-elimination]({{ hazard_log_url }}/labels/risk-level-4-mandatory-risk-elimination)
+- [risk-level-3-undesirable]({{ hazard_log_url }}/labels/risk-level-3-undesirable)
+- [risk-level-2-acceptable]({{ hazard_log_url }}/labels/risk-level-2-acceptable)
+- [risk-level-1-acceptable]({{ hazard_log_url }}/labels/risk-level-1-acceptable)
 
-- We can filter for multiple labels.
+We can filter for multiple labels.
 
 ## Hazard Deletion
 
@@ -57,4 +56,46 @@ Using the [GitHub Projects]({{ hazard_log_url }}/projects) you can create a tabu
 
 ## Risk Matrix and Acceptability Criteria
 
-![risk-matrix](_assets/_images/risk-matrix.png)
+The following 5×5 Risk Matrix is used to assess and categorise hazards in accordance with DCB0129. The Risk Level is determined by combining the **Severity** of potential harm with the **Likelihood** of that harm occurring.
+
+### Severity Definitions
+
+| Severity Level | Description |
+|---|---|
+| **1 – Negligible** | No injury or minimal injury not requiring first aid |
+| **2 – Minor** | Minor injury or illness, first aid treatment only |
+| **3 – Significant** | Significant injury requiring professional medical treatment; hospitalisation <3 days |
+| **4 – Severe** | Major injury or illness; hospitalisation >3 days; significant disability |
+| **5 – Catastrophic** | Death or permanent major disability |
+
+### Likelihood Definitions
+
+| Likelihood Level | Description |
+|---|---|
+| **1 – Very Low** | Almost impossible — will probably never happen |
+| **2 – Low** | Unlikely but possible in exceptional circumstances |
+| **3 – Medium** | Possible — could happen occasionally |
+| **4 – High** | Likely — will probably occur regularly |
+| **5 – Very High** | Almost certain — expected to occur frequently |
+
+### Risk Matrix (Likelihood × Severity)
+
+| Likelihood \ Severity | 1 Negligible | 2 Minor | 3 Significant | 4 Severe | 5 Catastrophic |
+|---|---|---|---|---|---|
+| **5 Very High** | 3 Undesirable | 4 Mandatory | 4 Mandatory | 5 Unacceptable | 5 Unacceptable |
+| **4 High** | 2 Acceptable | 3 Undesirable | 4 Mandatory | 4 Mandatory | 5 Unacceptable |
+| **3 Medium** | 1 Acceptable | 2 Acceptable | 3 Undesirable | 4 Mandatory | 4 Mandatory |
+| **2 Low** | 1 Acceptable | 1 Acceptable | 2 Acceptable | 3 Undesirable | 3 Undesirable |
+| **1 Very Low** | 1 Acceptable | 1 Acceptable | 1 Acceptable | 2 Acceptable | 3 Undesirable |
+
+### Risk Acceptability Criteria
+
+| Risk Level | Label | Acceptability | Action Required |
+|---|---|---|---|
+| **1** | `risk-level-1-acceptable` | Acceptable | No further action required |
+| **2** | `risk-level-2-acceptable` | Acceptable | Monitor; review if circumstances change |
+| **3** | `risk-level-3-undesirable` | Undesirable | Risk reduction measures should be implemented where reasonably practicable |
+| **4** | `risk-level-4-mandatory-risk-elimination` | Mandatory Risk Elimination | Risk must be reduced; deployment cannot proceed without active risk controls |
+| **5** | `risk-level-5-unacceptable` | Unacceptable | Risk is unacceptable; must be eliminated or reduced before deployment |
+
+![risk-matrix](./_assets/_images/risk-matrix.png)
